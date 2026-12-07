@@ -1,0 +1,16 @@
+{
+  "name": "water-balloon-launcher",
+  "version": "1.0.0",
+  "description": "3x5 ft Water Balloon Launcher Build Log, Physics Simulator, and Media Showcase",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

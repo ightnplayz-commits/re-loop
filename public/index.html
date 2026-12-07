@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3×5 ft Water Balloon Launcher — Build &amp; Trajectory Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="eyebrow">Mechanical Build &amp; Ballistics Documentation</span>
+        <h1>3×5 ft Slingshot Water Balloon Launcher</h1>
+      </div>
+      <nav class="top-nav">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#simulator">Trajectory Simulator</a>
+        <a href="#test-video">Test Video</a>
+        <a href="#irl-gallery">IRL Photos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: HOW THE LAUNCHER WORKS -->
+    <section id="how-it-works" class="card section-block">
+      <div class="section-header">
+        <h2>01. Frame Geometry &amp; Launch Mechanics</h2>
+        <p class="subtitle">
+          A rigid, ground-anchored vertical frame engineered to launch a 200 g water balloon cleanly without tipping under draw tension.
+        </p>
+      </div>
+
+      <div class="architecture-grid">
+        <div class="blueprint-box">
+          <!-- Custom SVG technical elevation diagram of the 3x5 ft frame -->
+          <svg viewBox="0 0 420 320" class="frame-svg" role="img" aria-label="3 feet wide by 5 feet tall rectangular launcher frame diagram">
+            <!-- Ground plane -->
+            <line x1="20" y1="280" x2="400" y2="280" stroke="#475569" stroke-width="2" />
+            <line x1="40" y1="288" x2="70" y2="280" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="110" y1="288" x2="140" y2="280" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="180" y1="288" x2="210" y2="280" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="250" y1="288" x2="280" y2="280" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="320" y1="288" x2="350" y2="280" stroke="#94a3b8" stroke-width="1.5" />
+
+            <!-- Rear stabilizer base feet -->
+            <rect x="85" y="268" width="230" height="12" rx="2" fill="#334155" />
+            <polygon points="115,268 130,220 130,268" fill="#64748b" opacity="0.5" />
+            <polygon points="285,268 270,220 270,268" fill="#64748b" opacity="0.5" />
+
+            <!-- Main 3ft x 5ft Upright Rectangular Frame -->
+            <rect x="130" y="45" width="140" height="223" fill="none" stroke="#1e293b" stroke-width="10" rx="3" />
+            <rect x="130" y="45" width="140" height="223" fill="none" stroke="#cbd5e1" stroke-width="2" rx="3" />
+
+            <!-- Band anchor eyelets near top -->
+            <circle cx="130" cy="75" r="6" fill="#c2410c" />
+            <circle cx="270" cy="75" r="6" fill="#c2410c" />
+
+            <!-- Hollow 3/8" Rubber Tubing & Pouch -->
+            <path d="M 130 75 Q 190 155 200 165" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 270 75 Q 210 155 200 165" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Pouch & 200g Water Balloon -->
+            <rect x="186" y="156" width="28" height="18" rx="4" fill="#1e293b" />
+            <circle cx="200" cy="165" r="11" fill="#0284c7" opacity="0.85" />
+
+            <!-- Dimension Callouts -->
+            <!-- Width: 3 ft -->
+            <line x1="130" y1="25" x2="270" y2="25" stroke="#0f172a" stroke-width="1.2" />
+            <line x1="130" y1="19" x2="130" y2="31" stroke="#0f172a" stroke-width="1.2" />
+            <line x1="270" y1="19" x2="270" y2="31" stroke="#0f172a" stroke-width="1.2" />
+            <text x="200" y="19" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0f172a" font-weight="600">3.0 FT (WIDTH)</text>
+
+            <!-- Height: 5 ft -->
+            <line x1="305" y1="45" x2="305" y2="268" stroke="#0f172a" stroke-width="1.2" />
+            <line x1="299" y1="45" x2="311" y2="45" stroke="#0f172a" stroke-width="1.2" />
+            <line x1="299" y1="268" x2="311" y2="268" stroke="#0f172a" stroke-width="1.2" />
+            <text x="316" y="160" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0f172a" font-weight="600">5.0 FT</text>
+            <text x="316" y="175" font-family="IBM Plex Mono, monospace" font-size="11" fill="#475569">(HEIGHT)</text>
+
+            <!-- Cross-section inset of hollow 3/8" band -->
+            <g transform="translate(52, 115)">
+              <circle cx="0" cy="0" r="24" fill="#fed7aa" stroke="#c2410c" stroke-width="2" />
+              <circle cx="0" cy="0" r="12" fill="#f8fafc" stroke="#c2410c" stroke-width="1.5" />
+              <text x="0" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1e293b" font-weight="600">3/8" OD Tubing</text>
+              <text x="0" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#475569">3/16" Hollow Core</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mechanics-steps">
+          <div class="step-item">
+            <span class="step-badge">1</span>
+            <div>
+              <h3>Stable Ground Base &amp; 3×5 ft Upright Frame</h3>
+              <p>
+                The core structure is a <strong>3 ft wide by 5 ft tall</strong> vertical rectangle—intentionally taller than it is wide—mounted onto an extended base footing. The wide ground footprint counteracts the forward overturning torque generated when pulling the bands back at high tension.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <span class="step-badge">2</span>
+            <div>
+              <h3>Hollow 3/8" Elastic Tubing (3/16" Wall / Bore)</h3>
+              <p>
+                Two equal-length strands of <strong>3/8-inch outer diameter</strong> hollow surgical latex tubing (with a <strong>3/16-inch</strong> hollow/wall cross-section, yielding an effective cross-sectional rubber area of ~0.0828 in² per band) attach to reinforced upper frame mounts and meet at a center cradle pouch.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <span class="step-badge">3</span>
+            <div>
+              <h3>Energy Transfer to a 200 g Water Balloon</h3>
+              <p>
+                Pulling the pouch back stores elastic potential energy ($U = \frac{1}{2}k_{\text{eff}}\Delta x^2$) across both parallel bands. Upon release, the hollow tubing contracts rapidly, accelerating the <strong>200 g (0.20 kg)</strong> water balloon cleanly through the 3 ft frame opening without frame strike.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE TRAJECTORY SIMULATOR -->
+    <section id="simulator" class="card section-block">
+      <div class="section-header">
+        <h2>02. 200 g Water Balloon Trajectory Simulator</h2>
+        <p class="subtitle">
+          Adjust release height, launch angle, and band draw stretch for the dual 3/8" hollow latex bands to estimate flight path and landing distance.
+        </p>
+      </div>
+
+      <div class="sim-layout">
+        <div class="controls-panel">
+          <div class="control-group">
+            <div class="control-label">
+              <label for="heightSlider">Initial Release Height</label>
+              <span class="mono-val"><span id="heightVal">3.5</span> ft (<span id="heightMVal">1.07</span> m)</span>
+            </div>
+            <input type="range" id="heightSlider" min="1.0" max="5.0" step="0.1" value="3.5" />
+            <small>Constrained by the 5.0 ft frame height</small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label for="angleSlider">Launch Angle</label>
+              <span class="mono-val"><span id="angleVal">42</span>°</span>
+            </div>
+            <input type="range" id="angleSlider" min="10" max="80" step="1" value="42" />
+            <small>Optimal range with drag is typically 38°–43°</small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label for="stretchSlider">Band Stretch Distance (Δx)</label>
+              <span class="mono-val"><span id="stretchVal">3.0</span> ft (<span id="stretchInVal">36</span> in)</span>
+            </div>
+            <input type="range" id="stretchSlider" min="0.5" max="6.0" step="0.1" value="3.0" />
+            <small>Pull distance past relaxed band length</small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label for="stiffnessSlider">Tubing Stiffness (per 3/8" band)</label>
+              <span class="mono-val"><span id="stiffnessVal">68</span> N/m</span>
+            </div>
+            <input type="range" id="stiffnessSlider" min="40" max="110" step="2" value="68" />
+            <small>Default 68 N/m per strand (~136 N/m dual parallel)</small>
+          </div>
+
+          <div class="control-group checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="dragToggle" checked />
+              <span>Include Aerodynamic Drag (200 g spherical balloon, ~7.3 cm dia.)</span>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="launchBtn" class="btn btn-primary">Launch Simulation</button>
+            <button id="resetBtn" class="btn btn-secondary">Reset Defaults</button>
+          </div>
+        </div>
+
+        <div class="canvas-panel">
+          <div class="metrics-strip">
+            <div class="metric-card highlight">
+              <span class="metric-title">Estimated Distance</span>
+              <span class="metric-value" id="distOut">-- ft</span>
+              <span class="metric-sub" id="distMOut">-- m</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Launch Speed</span>
+              <span class="metric-value" id="velOut">-- m/s</span>
+              <span class="metric-sub" id="mphOut">-- mph</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Peak Altitude</span>
+              <span class="metric-value" id="apexOut">-- ft</span>
+              <span class="metric-sub" id="timeOut">Flight: -- s</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Draw Force</span>
+              <span class="metric-value" id="forceOut">-- lbf</span>
+              <span class="metric-sub" id="energyOut">Stored: -- J</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="simCanvas" width="760" height="360"></canvas>
+          </div>
+          <p class="sim-footnote">
+            Physics model uses numerical integration ($\Delta t = 0.005\text{ s}$) for a $0.200\text{ kg}$ water balloon ($C_d = 0.47$, air density $1.225\text{ kg/m}^3$) with $82\%$ elastic-to-kinetic transfer efficiency accounting for band mass and pouch drag.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SINGLE SHARED TEST VIDEO -->
+    <section id="test-video" class="card section-block">
+      <div class="section-header">
+        <h2>03. Live Launch Test Video</h2>
+        <p class="subtitle">
+          Single shared video slot: once uploaded, everyone viewing this site sees the video. Delete the current video if you need to replace it.
+        </p>
+      </div>
+
+      <div id="videoContainer" class="media-stage">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: IRL BUILD PHOTOS -->
+    <section id="irl-gallery" class="card section-block">
+      <div class="section-header">
+        <h2>04. Real-Life Build Photos</h2>
+        <p class="subtitle">
+          Photos showing the physical 3×5 ft frame, base stabilization, and 3/8" hollow tubing setup in real life.
+        </p>
+      </div>
+
+      <form id="imageUploadForm" class="upload-bar">
+        <div class="file-input-group">
+          <input type="file" id="imageInput" accept="image/*" required />
+          <input type="text" id="imageCaption" placeholder="Optional caption (e.g., Base joint & 3/8&quot; band mount)" maxlength="120" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="uploadImageBtn">Add Photo</button>
+      </form>
+
+      <div id="galleryGrid" class="gallery-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>3×5 ft Water Balloon Launcher Project &bull; 200 g Payload &bull; 3/8" Hollow Latex Band Model</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
