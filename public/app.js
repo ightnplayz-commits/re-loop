@@ -405,8 +405,51 @@ resetBtn.addEventListener('click', () => {
 });
 
 // ==========================================
-// 2. 6-CLICK SECRET TOGGLE FOR PHOTO UPLOAD/DELETE
+// 2. HARD-CODED FIELD PHOTOS + 6-CLICK TOGGLE
 // ==========================================
+const HARDCODED_PHOTOS = [
+  {
+    url: '/field-photos/frame-raw-angle.jpg',
+    caption: 'Raw wood frame angled on concrete'
+  },
+  {
+    url: '/field-photos/frame-raw-front.png',
+    caption: 'Raw wood frame front & base deck'
+  },
+  {
+    url: '/field-photos/frame-raw-6bands.png',
+    caption: '6 bands & blue cup on raw frame'
+  },
+  {
+    url: '/field-photos/frame-stained-angle-1.jpg',
+    caption: 'Dark-stained frame with 6 bands'
+  },
+  {
+    url: '/field-photos/frame-stained-side-1.jpg',
+    caption: 'Side profile of upright & base'
+  },
+  {
+    url: '/field-photos/frame-stained-angle-2.jpg',
+    caption: 'Angled view of blue pouch & bands'
+  },
+  {
+    url: '/field-photos/frame-stained-courtyard.jpg',
+    caption: 'Courtyard setup with sandbag weight'
+  },
+  {
+    url: '/field-photos/frame-stained-angle-3.jpg',
+    caption: '6-band symmetry & blue launch cup'
+  },
+  {
+    url: '/field-photos/frame-stained-front.jpg',
+    caption: 'Front-angled view of stained frame'
+  },
+  {
+    url: '/field-photos/frame-stained-side-2.jpg',
+    caption: 'Side view from courtyard'
+  }
+];
+
 const projectLogTag = document.getElementById('projectLogTag');
 const galleryGrid = document.getElementById('galleryGrid');
 const imageUploadForm = document.getElementById('imageUploadForm');
@@ -417,11 +460,11 @@ const uploadImageBtn = document.getElementById('uploadImageBtn');
 let controlsVisible = false;
 let clickCount = 0;
 let clickResetTimer = null;
-let latestImages = [];
+let uploadedImages = [];
 
 function applyControlVisibility() {
   imageUploadForm.classList.toggle('hidden-control', !controlsVisible);
-  renderPics(latestImages);
+  renderPics(uploadedImages);
 }
 
 projectLogTag.addEventListener('click', () => {
@@ -440,9 +483,6 @@ projectLogTag.addEventListener('click', () => {
   }
 });
 
-// ==========================================
-// 3. FIELD PHOTOS
-// ==========================================
 function esc(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -451,27 +491,35 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-function renderPics(images) {
-  if (!images || images.length === 0) {
-    galleryGrid.innerHTML = `<div class="empty-note">No field photos posted yet.</div>`;
-    return;
-  }
-
-  galleryGrid.innerHTML = images
-    .map(
-      (img) => `
-      <div class="photo-card">
-        <a href="${img.url}" target="_blank" rel="noopener">
-          <img src="${img.url}" alt="${esc(img.caption || 'Field photo')}" loading="lazy" />
-        </a>
-        <div class="photo-foot">
-          <span title="${esc(img.caption || 'Field photo')}">${esc(img.caption || 'Field photo')}</span>
-          ${controlsVisible ? `<button type="button" class="btn btn-del btn-xs" data-del="${img.id}">Delete</button>` : ''}
-        </div>
+function renderPics(extraImages) {
+  const staticCards = HARDCODED_PHOTOS.map(
+    (img) => `
+    <div class="photo-card">
+      <a href="${img.url}" target="_blank" rel="noopener">
+        <img src="${img.url}" alt="${esc(img.caption)}" loading="lazy" />
+      </a>
+      <div class="photo-foot">
+        <span title="${esc(img.caption)}">${esc(img.caption)}</span>
       </div>
-    `
-    )
-    .join('');
+    </div>
+  `
+  );
+
+  const dynamicCards = (extraImages || []).map(
+    (img) => `
+    <div class="photo-card">
+      <a href="${img.url}" target="_blank" rel="noopener">
+        <img src="${img.url}" alt="${esc(img.caption || 'Field photo')}" loading="lazy" />
+      </a>
+      <div class="photo-foot">
+        <span title="${esc(img.caption || 'Field photo')}">${esc(img.caption || 'Field photo')}</span>
+        ${controlsVisible ? `<button type="button" class="btn btn-del btn-xs" data-del="${img.id}">Delete</button>` : ''}
+      </div>
+    </div>
+  `
+  );
+
+  galleryGrid.innerHTML = [...staticCards, ...dynamicCards].join('');
 
   if (controlsVisible) {
     galleryGrid.querySelectorAll('[data-del]').forEach((btn) => {
@@ -519,10 +567,10 @@ async function loadMedia() {
   try {
     const res = await fetch('/api/media');
     const data = await res.json();
-    latestImages = Array.isArray(data.images) ? data.images : [];
-    renderPics(latestImages);
-  } catch (err) {
-    console.error(err);
+    uploadedImages = Array.isArray(data.images) ? data.images : [];
+    renderPics(uploadedImages);
+  } catch {
+    renderPics([]);
   }
 }
 
