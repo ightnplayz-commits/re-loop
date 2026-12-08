@@ -3,230 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3x5 Water Balloon Launcher - Build Notes & Range Calc</title>
+  <title>3x5 ft Water Balloon Launcher — Build Log &amp; Range Graph</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="top-bar">
-    <div class="wrap nav-wrap">
+  <header class="site-header">
+    <div class="wrap header-flex">
       <div>
-        <div class="tag">ENGINEERING BUILD LOG // 3 FT &times; 5 FT RIG</div>
-        <h1>Water Balloon Slingshot Launcher</h1>
+        <div class="sub-tag">PROJECT LOG &bull; 3 FT &times; 5 FT RIG &bull; 200 G PAYLOAD</div>
+        <h1>Water Balloon Launcher</h1>
       </div>
-      <nav class="nav-links">
-        <a href="#setup">Setup &amp; 6-Band Rig</a>
-        <a href="#calc">Range Calc</a>
-        <a href="#video-sec">Test Video</a>
-        <a href="#photos-sec">Build Pics</a>
+      <nav class="nav">
+        <a href="#rig">6-Band Rig</a>
+        <a href="#sim">Side View &amp; Range</a>
+        <a href="#video">Test Clip</a>
+        <a href="#photos">Field Photos</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <!-- SECTION 1: 6-BAND SETUP -->
-    <section id="setup" class="box">
-      <h2>1. Frame &amp; 6-Band Layout</h2>
-      <p class="lead">
-        Built a 3 ft wide by 5 ft tall upright frame with ground legs so it doesn't tip forward when you pull back on all six bands.
-      </p>
+    <section id="rig" class="panel">
+      <div class="panel-head">
+        <h2>1. Frame &amp; 6-Band Setup</h2>
+        <p>3 ft wide by 5 ft tall upright frame with ground base legs and 6 symmetric 3/8" hollow latex bands.</p>
+      </div>
 
-      <div class="setup-split">
-        <div class="diagram-card">
-          <!-- 6-band diagram: 2 top, 2 middle (line of reflection), 2 bottom -->
-          <svg viewBox="0 0 430 330" class="rig-svg" role="img" aria-label="3x5 ft frame with 6 bands: 2 top, 2 middle, 2 bottom">
+      <div class="rig-layout">
+        <div class="diagram-box">
+          <!-- Front Elevation showing 2 top, 2 middle (reflection line), 2 bottom -->
+          <svg viewBox="0 0 430 330" class="rig-svg" role="img" aria-label="3x5 ft frame front view with 6 bands">
             <!-- Ground -->
-            <line x1="20" y1="290" x2="410" y2="290" stroke="#334155" stroke-width="2.5" />
-            <rect x="85" y="278" width="240" height="12" fill="#475569" />
+            <line x1="20" y1="290" x2="410" y2="290" stroke="#475569" stroke-width="2" />
+            <rect x="85" y="278" width="240" height="12" fill="#334155" />
 
             <!-- Main 3x5 Upright Frame -->
-            <rect x="130" y="38" width="150" height="240" fill="none" stroke="#1e293b" stroke-width="10" />
+            <rect x="130" y="38" width="150" height="240" fill="none" stroke="#94a3b8" stroke-width="10" />
 
             <!-- Horizontal Line of Reflection (Midline at 2.5 ft) -->
-            <line x1="112" y1="158" x2="298" y2="158" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4" />
-            <text x="108" y="153" text-anchor="end" font-family="monospace" font-size="10" fill="#475569">Midline</text>
-            <text x="108" y="165" text-anchor="end" font-family="monospace" font-size="10" fill="#475569">(2.5 ft)</text>
+            <line x1="112" y1="158" x2="298" y2="158" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="5,4" />
+            <text x="106" y="153" text-anchor="end" font-family="monospace" font-size="10" fill="#93c5fd">Midline</text>
+            <text x="106" y="165" text-anchor="end" font-family="monospace" font-size="10" fill="#93c5fd">(2.5 ft)</text>
 
-            <!-- 6 Anchor Points (2 Top, 2 Middle on reflection line, 2 Bottom) -->
-            <!-- Top pair -->
-            <circle cx="130" cy="64" r="5.5" fill="#b91c1c" />
-            <circle cx="280" cy="64" r="5.5" fill="#b91c1c" />
-            <!-- Middle pair (at line of reflection) -->
-            <circle cx="130" cy="158" r="5.5" fill="#b91c1c" />
-            <circle cx="280" cy="158" r="5.5" fill="#b91c1c" />
-            <!-- Bottom pair (reflected across midline) -->
-            <circle cx="130" cy="252" r="5.5" fill="#b91c1c" />
-            <circle cx="280" cy="252" r="5.5" fill="#b91c1c" />
+            <!-- 6 Anchor Points -->
+            <circle cx="130" cy="64" r="5.5" fill="#38bdf8" />
+            <circle cx="280" cy="64" r="5.5" fill="#38bdf8" />
+            <circle cx="130" cy="158" r="5.5" fill="#38bdf8" />
+            <circle cx="280" cy="158" r="5.5" fill="#38bdf8" />
+            <circle cx="130" cy="252" r="5.5" fill="#38bdf8" />
+            <circle cx="280" cy="252" r="5.5" fill="#38bdf8" />
 
-            <!-- 6 Elastic Bands converging to center pouch (205, 158) -->
-            <!-- Top 2 bands -->
-            <line x1="130" y1="64" x2="205" y2="158" stroke="#d97706" stroke-width="3.5" />
-            <line x1="280" y1="64" x2="205" y2="158" stroke="#d97706" stroke-width="3.5" />
-            <!-- Middle 2 bands -->
-            <line x1="130" y1="158" x2="205" y2="158" stroke="#ea580c" stroke-width="3.5" />
-            <line x1="280" y1="158" x2="205" y2="158" stroke="#ea580c" stroke-width="3.5" />
-            <!-- Bottom 2 bands -->
-            <line x1="130" y1="252" x2="205" y2="158" stroke="#d97706" stroke-width="3.5" />
-            <line x1="280" y1="252" x2="205" y2="158" stroke="#d97706" stroke-width="3.5" />
+            <!-- 6 Elastic Bands -->
+            <line x1="130" y1="64" x2="205" y2="158" stroke="#60a5fa" stroke-width="3.2" />
+            <line x1="280" y1="64" x2="205" y2="158" stroke="#60a5fa" stroke-width="3.2" />
+            <line x1="130" y1="158" x2="205" y2="158" stroke="#38bdf8" stroke-width="3.2" />
+            <line x1="280" y1="158" x2="205" y2="158" stroke="#38bdf8" stroke-width="3.2" />
+            <line x1="130" y1="252" x2="205" y2="158" stroke="#60a5fa" stroke-width="3.2" />
+            <line x1="280" y1="252" x2="205" y2="158" stroke="#60a5fa" stroke-width="3.2" />
 
-            <!-- Center Pouch + 200g Balloon -->
-            <rect x="191" y="148" width="28" height="20" rx="3" fill="#0f172a" />
-            <circle cx="205" cy="158" r="10" fill="#0284c7" />
+            <!-- Pouch & 200g Balloon -->
+            <rect x="191" y="148" width="28" height="20" rx="3" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2" />
+            <circle cx="205" cy="158" r="9.5" fill="#0ea5e9" />
 
             <!-- Dimensions -->
-            <line x1="130" y1="20" x2="280" y2="20" stroke="#0f172a" stroke-width="1.2" />
-            <text x="205" y="14" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="bold" fill="#0f172a">3 ft wide</text>
+            <line x1="130" y1="20" x2="280" y2="20" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="205" y="14" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="bold" fill="#e2e8f0">3 ft wide</text>
 
-            <line x1="312" y1="38" x2="312" y2="278" stroke="#0f172a" stroke-width="1.2" />
-            <text x="320" y="155" font-family="monospace" font-size="11.5" font-weight="bold" fill="#0f172a">5 ft tall</text>
-            <text x="320" y="170" font-family="monospace" font-size="10.5" fill="#475569">6 bands total</text>
+            <line x1="312" y1="38" x2="312" y2="278" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="320" y="155" font-family="monospace" font-size="11.5" font-weight="bold" fill="#e2e8f0">5 ft tall</text>
+            <text x="320" y="170" font-family="monospace" font-size="10.5" fill="#94a3b8">6 bands total</text>
           </svg>
-          <div class="caption-note">Front view: 2 top bands + 2 middle bands (at midline) + 2 bottom bands (mirrored).</div>
+          <div class="fig-caption">Front elevation: 2 top bands + 2 middle bands (reflection line) + 2 bottom bands.</div>
         </div>
 
-        <div class="notes-list">
-          <div class="note-block">
-            <h3>Why 3 ft &times; 5 ft?</h3>
+        <div class="rig-notes">
+          <div class="note">
+            <h3>Frame Proportions (3 ft &times; 5 ft)</h3>
             <p>
-              Making the frame taller than wide (5 ft high, 3 ft across) gives vertical room for three symmetric rows of bands while keeping the pouch centered around chest/shoulder height (~2.5–3.5 ft off the ground) and giving plenty of clearance so balloons don't clip the frame.
+              The upright rectangle is 3 ft wide by 5 ft tall with extended base skids on the ground. Keeping it taller than wide gives room to space out three vertical rows of anchor points while letting a 200 g water balloon clear the opening cleanly.
             </p>
           </div>
 
-          <div class="note-block">
-            <h3>6-Band Symmetric Setup (3/8" Hollow Tubing)</h3>
+          <div class="note">
+            <h3>Symmetric 6-Band Anchor Layout</h3>
             <p>
-              Instead of just top mounts, the rig uses <strong>6 identical strands</strong> of 3/8" OD hollow latex tubing (3/16" inner bore): <strong>2 near the top</strong>, <strong>2 mirrored near the bottom</strong>, and <strong>2 right along the horizontal midline</strong>. Pulling symmetrically from top, middle, and bottom keeps the pouch flying straight instead of pitching up or down at release.
+              Six equal lengths of <strong>3/8" OD hollow latex tubing</strong> (3/16" inner bore) attach to the frame: two near the top, two mirrored near the bottom, and two right on the 2.5 ft midline. Equal tension above and below the reflection line keeps the pouch from pitching up or down during release.
             </p>
           </div>
 
-          <div class="note-block">
-            <h3>Energy &amp; Balloon Weight</h3>
+          <div class="note">
+            <h3>Stored Elastic Energy</h3>
             <p>
-              With 6 parallel bands, total stiffness adds up (<i>k</i><sub>total</sub> = 6<i>k</i>), storing <i>U</i> = &frac12;<i>k</i><sub>total</sub>&Delta;<i>x</i><sup>2</sup> when drawn back. For a standard <strong>200 g (0.20 kg)</strong> water balloon, splitting the load across 6 bands makes the draw smoother and less likely to snap a single tube.
+              Pulling all six parallel bands back by &Delta;<i>x</i> stores <i>U</i> = &frac12;<i>k</i><sub>total</sub>&Delta;<i>x</i><sup>2</sup> (where <i>k</i><sub>total</sub> = 6<i>k</i>), transferring kinetic energy into the <strong>0.20 kg (200 g)</strong> balloon as the tubing snaps forward.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: RANGE CALCULATOR -->
-    <section id="calc" class="box">
-      <h2>2. Range Calc (200 g Balloon, 6 Bands)</h2>
-      <p class="lead">
-        Rough flight estimator based on our 6-band setup. Real shots vary a bit depending on wind, how clean the release is, and balloon wobble.
-      </p>
+    <!-- SECTION 2: SIDE-VIEW PULL & ZOOM-OUT TRAJECTORY -->
+    <section id="sim" class="panel">
+      <div class="panel-head">
+        <h2>2. Side-View Pull &amp; Flight Graph</h2>
+        <p>
+          Adjust the aim angle and pull-back stretch to see the bands pull down on the side-view launcher, then press <strong>Launch</strong> to zoom out and plot the shot.
+        </p>
+      </div>
 
-      <div class="calc-grid">
-        <div class="sliders-box">
-          <div class="field">
-            <div class="field-top">
+      <div class="sim-wrap">
+        <div class="controls">
+          <div class="ctrl">
+            <div class="ctrl-top">
               <label for="heightSlider">Release Height</label>
-              <span class="val"><span id="heightVal">2.5</span> ft</span>
+              <span class="mono"><span id="heightVal">2.5</span> ft</span>
             </div>
             <input type="range" id="heightSlider" min="1.5" max="4.5" step="0.5" value="2.5" />
-            <span class="hint">Midline reflection height is 2.5 ft</span>
+            <small>2.5 ft is the center midline of the 5 ft frame</small>
           </div>
 
-          <div class="field">
-            <div class="field-top">
-              <label for="angleSlider">Aim Angle</label>
-              <span class="val"><span id="angleVal">40</span>&deg;</span>
+          <div class="ctrl">
+            <div class="ctrl-top">
+              <label for="angleSlider">Launch Angle</label>
+              <span class="mono"><span id="angleVal">40</span>&deg;</span>
             </div>
             <input type="range" id="angleSlider" min="15" max="75" step="1" value="40" />
-            <span class="hint">Around 38&deg;–42&deg; usually gets max distance</span>
+            <small>Tilts the pull-back vector downward so it fires upward at this angle</small>
           </div>
 
-          <div class="field">
-            <div class="field-top">
-              <label for="stretchSlider">Pull-Back Distance (&Delta;<i>x</i>)</label>
-              <span class="val"><span id="stretchVal">3.0</span> ft (<span id="stretchInVal">36</span> in)</span>
+          <div class="ctrl">
+            <div class="ctrl-top">
+              <label for="stretchSlider">Band Stretch (&Delta;<i>x</i>)</label>
+              <span class="mono"><span id="stretchVal">3.0</span> ft (<span id="stretchInVal">36</span> in)</span>
             </div>
             <input type="range" id="stretchSlider" min="1.0" max="5.5" step="0.5" value="3.0" />
-            <span class="hint">How far past slack you pull the pouch</span>
+            <small>Pulls the pouch further back behind the frame</small>
           </div>
 
-          <div class="field">
-            <div class="field-top">
-              <label for="stiffnessSlider">Single Band Stiffness (<i>k</i>)</label>
-              <span class="val"><span id="stiffnessVal">24</span> N/m (&times;6 = <span id="totalKVal">144</span> N/m)</span>
+          <div class="ctrl">
+            <div class="ctrl-top">
+              <label for="stiffnessSlider">Band Stiffness (per tube)</label>
+              <span class="mono"><span id="stiffnessVal">24</span> N/m (&times;6 = <span id="totalKVal">144</span> N/m)</span>
             </div>
             <input type="range" id="stiffnessSlider" min="14" max="40" step="2" value="24" />
-            <span class="hint">3/8" OD &times; 3/16" ID surgical tubing (~22–26 N/m per cut length)</span>
+            <small>3/8" OD &times; 3/16" ID surgical tubing (~22–26 N/m per strand)</small>
           </div>
 
-          <label class="check-row">
+          <label class="toggle-line">
             <input type="checkbox" id="dragToggle" checked />
-            <span>Factor in air drag (200 g balloon, ~7.3 cm wide)</span>
+            <span>Include air drag (200 g spherical balloon, ~7.3 cm dia.)</span>
           </label>
 
-          <div class="btn-group">
-            <button id="launchBtn" class="btn primary">Test Shot</button>
-            <button id="resetBtn" class="btn ghost">Reset</button>
+          <div class="btn-row">
+            <button id="launchBtn" class="btn btn-launch">Launch</button>
+            <button id="resetBtn" class="btn btn-reset">Reset View</button>
           </div>
         </div>
 
-        <div class="plot-area">
-          <div class="stats-row">
-            <div class="stat main-stat">
-              <span class="stat-lbl">How Far It Goes</span>
-              <span class="stat-num" id="distOut">~115 ft</span>
-              <span class="stat-sub" id="distMOut">~35 m</span>
+        <div class="stage-col">
+          <div class="readouts">
+            <div class="readout-box accent-box">
+              <span class="r-title">Est. Distance</span>
+              <span class="r-val" id="distOut">~115 ft</span>
+              <span class="r-sub" id="distMOut">~35 m</span>
             </div>
-            <div class="stat">
-              <span class="stat-lbl">Exit Speed</span>
-              <span class="stat-num" id="velOut">~20 m/s</span>
-              <span class="stat-sub" id="mphOut">~45 mph</span>
+            <div class="readout-box">
+              <span class="r-title">Exit Speed</span>
+              <span class="r-val" id="velOut">~20 m/s</span>
+              <span class="r-sub" id="mphOut">~45 mph</span>
             </div>
-            <div class="stat">
-              <span class="stat-lbl">Max Height</span>
-              <span class="stat-num" id="apexOut">~30 ft</span>
-              <span class="stat-sub" id="timeOut">Air time: ~2.4 s</span>
+            <div class="readout-box">
+              <span class="r-title">Peak Height</span>
+              <span class="r-val" id="apexOut">~30 ft</span>
+              <span class="r-sub" id="timeOut">Flight: ~2.4 s</span>
             </div>
-            <div class="stat">
-              <span class="stat-lbl">Total Pull (6 Bands)</span>
-              <span class="stat-num" id="forceOut">~30 lbs</span>
-              <span class="stat-sub" id="energyOut">Energy: ~60 J</span>
+            <div class="readout-box">
+              <span class="r-title">6-Band Pull</span>
+              <span class="r-val" id="forceOut">~30 lbs</span>
+              <span class="r-sub" id="energyOut">Stored: ~60 J</span>
             </div>
           </div>
 
-          <div class="canvas-box">
-            <canvas id="simCanvas" width="740" height="330"></canvas>
+          <div class="canvas-frame">
+            <canvas id="simCanvas" width="760" height="370"></canvas>
           </div>
 
-          <p class="ref-note">
-            Assumptions: 0.20 kg water balloon, sphere drag coefficient <i>C<sub>d</sub></i> &approx; 0.47 (standard sphere drag value), sea-level air density 1.225 kg/m<sup>3</sup>, numerical step &Delta;<i>t</i> = 0.005 s, and ~80% energy transfer to account for pouch weight and tubing snap-back.
+          <p class="calc-footnote">
+            Model notes: 0.20 kg balloon, sphere drag coefficient <i>C<sub>d</sub></i> &approx; 0.47, air density 1.225 kg/m<sup>3</sup>, time step &Delta;<i>t</i> = 0.005 s, and ~80% elastic-to-kinetic efficiency.
           </p>
         </div>
       </div>
     </section>
 
     <!-- SECTION 3: TEST VIDEO -->
-    <section id="video-sec" class="box">
-      <h2>3. Launch Test Video</h2>
-      <p class="lead">
-        Upload one test clip here—everyone who opens the page can watch it. Hit delete if we get a better take.
-      </p>
-      <div id="videoContainer" class="upload-zone"></div>
+    <section id="video" class="panel">
+      <div class="panel-head">
+        <h2>3. Test Clip</h2>
+        <p>One shared video slot—once uploaded, everyone who opens this link can play it. Delete it if you want to upload a different take.</p>
+      </div>
+      <div id="videoContainer" class="media-box"></div>
     </section>
 
-    <!-- SECTION 4: BUILD PICS -->
-    <section id="photos-sec" class="box">
-      <h2>4. Real-Life Build Pics</h2>
-      <p class="lead">
-        Photos of the actual 3&times;5 frame, anchor bolts, and the 6-band pouch setup.
-      </p>
+    <!-- SECTION 4: FIELD PHOTOS -->
+    <section id="photos" class="panel">
+      <div class="panel-head">
+        <h2>4. Field Photos</h2>
+        <p>Real-life pictures of the 3&times;5 frame, ground base, and 6-band tie-ins.</p>
+      </div>
 
-      <form id="imageUploadForm" class="pic-form">
+      <form id="imageUploadForm" class="photo-bar">
         <input type="file" id="imageInput" accept="image/*" required />
-        <input type="text" id="imageCaption" placeholder="Quick note (e.g., testing the 6 band tie-ins)" maxlength="120" />
-        <button type="submit" class="btn primary" id="uploadImageBtn">Upload Pic</button>
+        <input type="text" id="imageCaption" placeholder="Caption (e.g., Side view of the 6-band mounts)" maxlength="120" />
+        <button type="submit" class="btn btn-launch" id="uploadImageBtn">Add Photo</button>
       </form>
 
-      <div id="galleryGrid" class="pics-grid"></div>
+      <div id="galleryGrid" class="photo-grid"></div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">3&times;5 ft Water Balloon Launcher &bull; 6-Band 3/8" Tubing Rig &bull; 200 g Test Payload</div>
+  <footer class="site-footer">
+    <div class="wrap">3&times;5 ft Water Balloon Launcher &bull; 6-Band 3/8" Tubing Rig &bull; 200 g Balloon</div>
   </footer>
 
   <script src="app.js"></script>
