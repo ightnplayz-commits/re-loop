@@ -142,7 +142,6 @@ function renderScene(simData, cam, bandPullRatio = 1.0, flightRatio = 0.0) {
   const scaleX = (ftLen) => (ftLen / worldW) * W;
   const scaleY = (ftLen) => (ftLen / worldH) * H;
 
-  // Gridlines
   ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
   ctx.lineWidth = 1;
   ctx.font = '11px monospace';
@@ -172,7 +171,6 @@ function renderScene(simData, cam, bandPullRatio = 1.0, flightRatio = 0.0) {
     ctx.fillText(`${gy}ft`, 8, cy - 4);
   }
 
-  // Ground
   const groundY = toY(0);
   ctx.fillStyle = '#091324';
   ctx.fillRect(0, groundY, W, H - groundY);
@@ -184,7 +182,6 @@ function renderScene(simData, cam, bandPullRatio = 1.0, flightRatio = 0.0) {
   ctx.lineTo(W, groundY);
   ctx.stroke();
 
-  // Side-view 5 ft launcher at x = 0
   const postX = toX(0);
   const topY = toY(5.0);
   const midY = toY(2.5);
@@ -219,7 +216,6 @@ function renderScene(simData, cam, bandPullRatio = 1.0, flightRatio = 0.0) {
     ctx.fill();
   });
 
-  // Pouch position from Release Height, Aim Angle, and Stretch
   const theta = (angle_deg * Math.PI) / 180;
   const effectivePullFt = (0.75 + stretch_ft) * bandPullRatio;
   const pouchWorldX = -effectivePullFt * Math.cos(theta);
@@ -409,10 +405,9 @@ resetBtn.addEventListener('click', () => {
 });
 
 // ==========================================
-// 2. 6-CLICK SECRET TOGGLE FOR UPLOAD/DELETE
+// 2. 6-CLICK SECRET TOGGLE FOR PHOTO UPLOAD/DELETE
 // ==========================================
 const projectLogTag = document.getElementById('projectLogTag');
-const videoContainer = document.getElementById('videoContainer');
 const galleryGrid = document.getElementById('galleryGrid');
 const imageUploadForm = document.getElementById('imageUploadForm');
 const imageInput = document.getElementById('imageInput');
@@ -422,19 +417,17 @@ const uploadImageBtn = document.getElementById('uploadImageBtn');
 let controlsVisible = false;
 let clickCount = 0;
 let clickResetTimer = null;
-let latestMedia = { video: null, images: [] };
+let latestImages = [];
 
 function applyControlVisibility() {
   imageUploadForm.classList.toggle('hidden-control', !controlsVisible);
-  renderVideo(latestMedia.video);
-  renderPics(latestMedia.images);
+  renderPics(latestImages);
 }
 
 projectLogTag.addEventListener('click', () => {
   clickCount += 1;
   clearTimeout(clickResetTimer);
 
-  // Reset counter if 2.5 seconds pass without another click
   clickResetTimer = setTimeout(() => {
     clickCount = 0;
   }, 2500);
@@ -448,7 +441,7 @@ projectLogTag.addEventListener('click', () => {
 });
 
 // ==========================================
-// 3. MARKETING VIDEO & FIELD PHOTOS
+// 3. FIELD PHOTOS
 // ==========================================
 function esc(str) {
   return String(str)
@@ -456,68 +449,6 @@ function esc(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function renderVideo(video) {
-  if (video) {
-    videoContainer.innerHTML = `
-      <div class="video-container-inner">
-        <video controls preload="metadata" src="${video.url}"></video>
-        <div class="video-footer">
-          <span>Uploaded: <strong>${esc(video.originalName)}</strong></span>
-          ${controlsVisible ? `<button type="button" class="btn btn-del btn-xs" id="deleteVideoBtn">Delete Video</button>` : ''}
-        </div>
-      </div>
-    `;
-
-    const delBtn = document.getElementById('deleteVideoBtn');
-    if (delBtn) {
-      delBtn.addEventListener('click', async () => {
-        if (!confirm('Delete this marketing video so another one can be uploaded?')) return;
-        const res = await fetch('/api/video', { method: 'DELETE' });
-        if (res.ok) loadMedia();
-        else alert('Could not delete video.');
-      });
-    }
-  } else if (controlsVisible) {
-    videoContainer.innerHTML = `
-      <form id="videoUploadForm" class="video-upload-form">
-        <p style="margin:0; font-weight:600; color:#f1f5f9;">No marketing video uploaded yet.</p>
-        <p style="margin:0; font-size:0.84rem; color:#94a3b8;">
-          Choose one video file. Once uploaded, anyone opening this site can view it.
-        </p>
-        <input type="file" id="videoInput" accept="video/*" required />
-        <button type="submit" class="btn btn-launch" id="uploadVideoBtn">Upload Marketing Video</button>
-      </form>
-    `;
-
-    document.getElementById('videoUploadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fileInput = document.getElementById('videoInput');
-      const btn = document.getElementById('uploadVideoBtn');
-      if (!fileInput.files.length) return;
-
-      const fd = new FormData();
-      fd.append('video', fileInput.files[0]);
-
-      btn.disabled = true;
-      btn.textContent = 'Uploading...';
-
-      try {
-        const res = await fetch('/api/video', { method: 'POST', body: fd });
-        const data = await res.json();
-        if (!res.ok) alert(data.error || 'Upload failed.');
-        loadMedia();
-      } catch {
-        alert('Error uploading video.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Upload Marketing Video';
-      }
-    });
-  } else {
-    videoContainer.innerHTML = `<div class="empty-note">No marketing video posted yet.</div>`;
-  }
 }
 
 function renderPics(images) {
@@ -588,12 +519,8 @@ async function loadMedia() {
   try {
     const res = await fetch('/api/media');
     const data = await res.json();
-    latestMedia = {
-      video: data.video || null,
-      images: Array.isArray(data.images) ? data.images : []
-    };
-    renderVideo(latestMedia.video);
-    renderPics(latestMedia.images);
+    latestImages = Array.isArray(data.images) ? data.images : [];
+    renderPics(latestImages);
   } catch (err) {
     console.error(err);
   }
