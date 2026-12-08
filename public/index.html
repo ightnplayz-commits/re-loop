@@ -10,13 +10,13 @@
   <header class="site-header">
     <div class="wrap header-flex">
       <div>
-        <div class="sub-tag">PROJECT LOG &bull; 3 FT &times; 5 FT RIG &bull; 200 G PAYLOAD</div>
+        <div id="projectLogTag" class="sub-tag">PROJECT LOG &bull; 3 FT &times; 5 FT RIG &bull; 200 G PAYLOAD</div>
         <h1>Water Balloon Launcher</h1>
       </div>
       <nav class="nav">
         <a href="#rig">6-Band Rig</a>
         <a href="#sim">Side View &amp; Range</a>
-        <a href="#video">Test Clip</a>
+        <a href="#video">Marketing Video</a>
         <a href="#photos">Field Photos</a>
       </nav>
     </div>
@@ -195,11 +195,11 @@
       </div>
     </section>
 
-    <!-- SECTION 3: TEST VIDEO -->
+    <!-- SECTION 3: MARKETING VIDEO -->
     <section id="video" class="panel">
       <div class="panel-head">
-        <h2>3. Test Clip</h2>
-        <p>One shared video slot—once uploaded, everyone who opens this link can play it. Delete it if you want to upload a different take.</p>
+        <h2>3. Marketing Video</h2>
+        <p>Showcase video of the 3&times;5 launcher in action.</p>
       </div>
       <div id="videoContainer" class="media-box"></div>
     </section>
@@ -211,7 +211,7 @@
         <p>Real-life pictures of the 3&times;5 frame, ground base, and 6-band tie-ins.</p>
       </div>
 
-      <form id="imageUploadForm" class="photo-bar">
+      <form id="imageUploadForm" class="photo-bar hidden-control">
         <input type="file" id="imageInput" accept="image/*" required />
         <input type="text" id="imageCaption" placeholder="Caption (e.g., Side view of the 6-band mounts)" maxlength="120" />
         <button type="submit" class="btn btn-launch" id="uploadImageBtn">Add Photo</button>
@@ -220,10 +220,6 @@
       <div id="galleryGrid" class="photo-grid"></div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">3&times;5 ft Water Balloon Launcher &bull; 6-Band 3/8" Tubing Rig &bull; 200 g Balloon</div>
-  </footer>
 
   <script src="app.js"></script>
 </body>

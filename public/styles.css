@@ -38,6 +38,8 @@ body {
   font-weight: 700;
   letter-spacing: 0.04em;
   margin-bottom: 4px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 h1 {
@@ -71,7 +73,7 @@ h1 {
 
 /* Sections */
 main {
-  padding: 24px 0 46px;
+  padding: 24px 0 48px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -395,6 +397,10 @@ input[type="range"] {
   font-size: 0.88rem;
 }
 
+.hidden-control {
+  display: none !important;
+}
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -443,14 +449,6 @@ input[type="range"] {
   color: #64748b;
   font-size: 0.9rem;
   padding: 18px;
-}
-
-.site-footer {
-  border-top: 1px solid #1e293b;
-  padding: 16px 0;
-  text-align: center;
-  font-size: 0.82rem;
-  color: #64748b;
 }
 
 @media (max-width: 820px) {
